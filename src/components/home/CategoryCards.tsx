@@ -39,28 +39,42 @@ function CategoryArchCard({
         </div>
 
         {/* Title & subtitle */}
-        <div className="px-2 pt-2.5 flex-1 flex flex-col items-center justify-between w-full">
+        <div className={`px-1.5 sm:px-2 flex-1 flex flex-col items-center justify-between w-full ${compact ? 'pt-2 pb-0.5' : 'pt-2.5'}`}>
           <div>
             <h2
-              className={`font-serif font-bold tracking-wider ${
-                compact ? 'text-sm' : 'text-base sm:text-lg'
+              className={`font-serif font-bold ${
+                compact
+                  ? 'text-[13px] tracking-normal whitespace-nowrap'
+                  : 'text-base sm:text-lg tracking-wider'
               }`}
               style={{ color: cat.accentHex }}
             >
-              {cat.title}
+              {compact
+                ? cat.key === 'vanxuong'
+                  ? 'Văn Xương'
+                  : cat.key === 'tangthu'
+                    ? 'Tàng Thư'
+                    : cat.key === 'vandap'
+                      ? 'Vấn Đáp'
+                      : cat.key === 'tusu'
+                        ? 'Tự Sự'
+                        : 'Ứng Dụng'
+                : cat.title}
             </h2>
-            <p className="mt-1 text-[11px] sm:text-xs text-ink-muted leading-snug whitespace-pre-line">
+            <p className="mt-0.5 sm:mt-1 text-[10.5px] sm:text-xs text-ink-muted leading-snug whitespace-pre-line">
               {compact ? cat.mobileSubtitle : cat.subtitle}
             </p>
           </div>
 
-          <span
-            className="mt-3 w-6 h-6 rounded-full flex items-center justify-center text-paper transition-transform duration-300 group-hover:translate-x-0.5"
-            style={{ backgroundColor: cat.accentHex }}
-            aria-hidden="true"
-          >
-            <ArrowRight className="w-3.5 h-3.5" />
-          </span>
+          {!compact && (
+            <span
+              className="mt-3 w-6 h-6 rounded-full flex items-center justify-center text-paper transition-transform duration-300 group-hover:translate-x-0.5"
+              style={{ backgroundColor: cat.accentHex }}
+              aria-hidden="true"
+            >
+              <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+          )}
         </div>
       </div>
     </button>
