@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F7F4EF;
+  --color-warm: #EFECE6;
+  --color-card: #FBF9F5;
+  --color-ink: #1F201D;
+  --color-ink-muted: #5C5952;
+  --color-gold: #B89758;
+  --color-gold-line: #D8C7A4;
+  --color-indigo-slate: #203242;
+
+  --color-vanxuong: #1E3A5F;
+  --color-tangthu: #7C4D2B;
+  --color-vandap: #B8860B;
+  --color-tusu: #4A6B5D;
+  --color-ungdung: #9E3B33;
+  --color-cinnabar: #7E2B25;
+
+  --font-serif: "Cormorant Garamond", "Lora", Georgia, serif;
+  --font-lora: "Lora", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+}
+
+.paper-texture {
+  background-color: #F7F4EF;
+  background-image:
+    radial-gradient(rgba(184, 151, 88, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(31, 32, 29, 0.03) 1px, transparent 0);
+  background-size: 28px 28px, 14px 14px;
+  background-position: 0 0, 7px 7px;
+}
+
+.arch-card-image {
+  clip-path: path("M 0,26 Q 0,12 16,10 Q 50%,0 100%,10");
+}

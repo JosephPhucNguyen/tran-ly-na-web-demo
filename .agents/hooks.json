@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "description": "Lifecycle guardrails cho dự án Web Demo Trần Ly Na (East-West Sanctuary)",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "description": "Chặn push lên GitHub nếu chưa kiểm tra build thành công",
+        "command": "if echo \"$TOOL_INPUT\" | grep -q 'git push'; then test -d dist || { echo 'BLOCKED: Hay chay npm run build thanh cong truoc khi git push.' >&2; exit 2; }; fi"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "description": "Kiểm tra nhanh cú pháp TypeScript sau khi chỉnh sửa mã nguồn trong src/",
+        "command": "if [ -f tsconfig.json ] && echo \"$TOOL_INPUT\" | grep -q 'src/'; then npx tsc --noEmit --pretty false || true; fi"
+      }
+    ],
+    "Stop": [
+      {
+        "description": "Nhắc hoàn tất Dual-Review Gate (Agent Self-QA + chờ User Review) trước khi chuyển Step",
+        "command": "echo 'Reminder: Bao cao Agent Self-QA va dung cho User Review truoc khi sang Step tiep theo.'"
+      }
+    ]
+  }
+}
